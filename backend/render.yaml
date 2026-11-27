@@ -1,0 +1,46 @@
+# Render Blueprint — free-tier web service for the FinBuddy backend.
+#
+# Use: Render dashboard → New → Blueprint → point at this repo.
+# Secrets (sync:false) are entered once in the Render dashboard, never committed.
+#
+# Uses Render's native Python runtime rather than Docker: builds are faster and
+# more reliable on the free plan. (backend/Dockerfile is still there if you move
+# to a container host later.)
+services:
+  - type: web
+    name: finbuddy-api
+    runtime: python
+    plan: free
+    region: singapore # closest free region to India; also: oregon, frankfurt, ohio, virginia
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ENVIRONMENT
+        value: production
+      # Supabase SESSION POOLER URL (IPv4). Render cannot reach Supabase's
+      # IPv6-only direct host — see README. Must include +psycopg2:
+      #   postgresql+psycopg2://postgres.<ref>:<pw>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true # Render generates a strong secret for you
+      - key: CORS_ORIGINS
+        sync: false # your Vercel URL, e.g. https://finbuddy.vercel.app
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NEO4J_URI
+        sync: false
+      - key: NEO4J_USER
+        sync: false
+      - key: NEO4J_PASSWORD
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_MENTOR_PASSWORD
+        sync: false
