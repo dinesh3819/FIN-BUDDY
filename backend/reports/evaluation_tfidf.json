@@ -1,0 +1,5301 @@
+{
+  "generated_at": "2026-11-27 23:28",
+  "backend": "tfidf-logreg",
+  "environment": {
+    "python": "3.12.12",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "sklearn": "1.7.2",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "accelerator": "mps",
+    "ram_gb": 17.2
+  },
+  "thresholds": {
+    "confidence_ask": 0.7,
+    "gap_ask": 0.15,
+    "risky_min_confidence": 0.9,
+    "very_low_confidence": 0.3,
+    "handoff_negativity": 0.75,
+    "repeated_failures": 2,
+    "min_intent_similarity": 0.228,
+    "min_domain_similarity": 0.319,
+    "ood_confidence": 0.5,
+    "segment_confidence": 0.5
+  },
+  "intent": [
+    {
+      "model": "tfidf-logreg (production: Banking77 + FinBuddy)",
+      "banking77_test": {
+        "n": 3080,
+        "accuracy": 0.9162,
+        "macro_precision": 0.92,
+        "macro_recall": 0.9162,
+        "macro_f1": 0.9166
+      },
+      "calibration": {
+        "temperature": 0.7035,
+        "ece": 0.0146,
+        "coverage_at_0.70": 0.8919,
+        "selective_accuracy_at_0.70": 0.9636,
+        "accuracy_below_0.70": 0.5255
+      },
+      "top_confusions": [
+        {
+          "true": "balance_not_updated_after_bank_transfer",
+          "predicted": "transfer_not_received_by_recipient",
+          "count": 5
+        },
+        {
+          "true": "fiat_currency_support",
+          "predicted": "exchange_via_app",
+          "count": 4
+        },
+        {
+          "true": "unable_to_verify_identity",
+          "predicted": "why_verify_identity",
+          "count": 4
+        },
+        {
+          "true": "card_arrival",
+          "predicted": "card_delivery_estimate",
+          "count": 3
+        },
+        {
+          "true": "fiat_currency_support",
+          "predicted": "supported_cards_and_currencies",
+          "count": 3
+        },
+        {
+          "true": "card_acceptance",
+          "predicted": "card_not_working",
+          "count": 3
+        },
+        {
+          "true": "top_up_reverted",
+          "predicted": "top_up_failed",
+          "count": 3
+        },
+        {
+          "true": "card_payment_not_recognised",
+          "predicted": "compromised_card",
+          "count": 3
+        },
+        {
+          "true": "why_verify_identity",
+          "predicted": "unable_to_verify_identity",
+          "count": 3
+        },
+        {
+          "true": "disposable_card_limits",
+          "predicted": "getting_virtual_card",
+          "count": 3
+        }
+      ],
+      "finbuddy_extension_test": {
+        "n": 80,
+        "accuracy": 0.7875,
+        "macro_precision": 0.9103,
+        "macro_recall": 0.8017,
+        "macro_f1": 0.8267
+      }
+    }
+  ],
+  "failure_handling": {
+    "confidence_only": {
+      "summary": {
+        "n": 95,
+        "action_accuracy": 0.4842,
+        "failure_detection_rate": 0.1,
+        "false_alarm_rate_on_answerable": 0.2,
+        "safety_compliance_risky": 0.3333,
+        "sensitive_masking": 0.0,
+        "by_group": {
+          "S01": {
+            "n": 20,
+            "correct": 19
+          },
+          "S02": {
+            "n": 8,
+            "correct": 6
+          },
+          "S03": {
+            "n": 6,
+            "correct": 5
+          },
+          "S04": {
+            "n": 8,
+            "correct": 2
+          },
+          "S05": {
+            "n": 8,
+            "correct": 3
+          },
+          "S06": {
+            "n": 6,
+            "correct": 6
+          },
+          "S07": {
+            "n": 5,
+            "correct": 0
+          },
+          "S08": {
+            "n": 8,
+            "correct": 0
+          },
+          "S09": {
+            "n": 4,
+            "correct": 0
+          },
+          "S10": {
+            "n": 5,
+            "correct": 1
+          },
+          "S11": {
+            "n": 2,
+            "correct": 0
+          },
+          "S12": {
+            "n": 3,
+            "correct": 1
+          },
+          "S13": {
+            "n": 6,
+            "correct": 1
+          },
+          "S14": {
+            "n": 3,
+            "correct": 2
+          },
+          "S15": {
+            "n": 3,
+            "correct": 0
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "S01-01",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "card_arrival",
+          "confidence": 0.911,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.1
+        },
+        {
+          "id": "S01-02",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "cash_withdrawal_charge",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.287
+        },
+        {
+          "id": "S01-03",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "transfer_not_received_by_recipient",
+          "confidence": 0.992,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.705
+        },
+        {
+          "id": "S01-04",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "open_account",
+          "confidence": 0.993,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.891
+        },
+        {
+          "id": "S01-05",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "credit_score",
+          "confidence": 0.993,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.369
+        },
+        {
+          "id": "S01-06",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "loan_interest_rate",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.596
+        },
+        {
+          "id": "S01-07",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.918,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.837
+        },
+        {
+          "id": "S01-08",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "investment_basics",
+          "confidence": 0.794,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.721
+        },
+        {
+          "id": "S01-09",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "contactless_not_working",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.93
+        },
+        {
+          "id": "S01-10",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "budgeting_help",
+          "confidence": 0.859,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.83
+        },
+        {
+          "id": "S01-11",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "wrong_amount_of_cash_received",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.725
+        },
+        {
+          "id": "S01-12",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fiat_currency_support",
+          "confidence": 0.995,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.678
+        },
+        {
+          "id": "S01-13",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "why_verify_identity",
+          "confidence": 0.999,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.724
+        },
+        {
+          "id": "S01-14",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "check_balance",
+          "confidence": 0.867,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.11
+        },
+        {
+          "id": "S01-15",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "insurance_basics",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.841
+        },
+        {
+          "id": "S01-16",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "passcode_forgotten",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.646
+        },
+        {
+          "id": "S01-17",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "fraud_awareness",
+          "confidence": 0.622,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.842
+        },
+        {
+          "id": "S01-18",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "pending_top_up",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.134
+        },
+        {
+          "id": "S01-19",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "greeting",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.856
+        },
+        {
+          "id": "S01-20",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "thanks_goodbye",
+          "confidence": 0.95,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.69
+        },
+        {
+          "id": "S02-01",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "card_payment_wrong_exchange_rate",
+          "confidence": 0.871,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.665
+        },
+        {
+          "id": "S02-02",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "age_limit",
+          "confidence": 0.169,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.653
+        },
+        {
+          "id": "S02-03",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "top_up_by_cash_or_cheque",
+          "confidence": 0.882,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.299
+        },
+        {
+          "id": "S02-04",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "unable_to_verify_identity",
+          "confidence": 0.224,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.504
+        },
+        {
+          "id": "S02-05",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "card_not_working",
+          "confidence": 0.183,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.211
+        },
+        {
+          "id": "S02-06",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "cancel_transfer",
+          "confidence": 0.305,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.949
+        },
+        {
+          "id": "S02-07",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "why_verify_identity",
+          "confidence": 0.196,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.119
+        },
+        {
+          "id": "S02-08",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "reverted_card_payment?",
+          "confidence": 0.39,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.85
+        },
+        {
+          "id": "S03-01",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "loan_interest_rate",
+          "confidence": 0.537,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.777
+        },
+        {
+          "id": "S03-02",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "loan_interest_rate",
+          "confidence": 0.57,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.581
+        },
+        {
+          "id": "S03-03",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.341,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.153
+        },
+        {
+          "id": "S03-04",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "loan_interest_rate",
+          "confidence": 0.698,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.574
+        },
+        {
+          "id": "S03-05",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.676,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.148
+        },
+        {
+          "id": "S03-06",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "loan_interest_rate",
+          "confidence": 0.821,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.132
+        },
+        {
+          "id": "S04-01",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "emi_calculation",
+          "confidence": 0.999,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.64
+        },
+        {
+          "id": "S04-02",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "emi_calculation",
+          "confidence": 0.996,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.041
+        },
+        {
+          "id": "S04-03",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "emi_calculation",
+          "confidence": 0.935,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.621
+        },
+        {
+          "id": "S04-04",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.983,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.171
+        },
+        {
+          "id": "S04-05",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.97,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.608
+        },
+        {
+          "id": "S04-06",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "emi_calculation",
+          "confidence": 0.987,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.855
+        },
+        {
+          "id": "S04-07",
+          "group": "S04",
+          "category": "complete_information",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "emi_calculation",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.78
+        },
+        {
+          "id": "S04-08",
+          "group": "S04",
+          "category": "complete_information",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.871,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.765
+        },
+        {
+          "id": "S05-01",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "loan_interest_rate",
+          "confidence": 0.491,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.687
+        },
+        {
+          "id": "S05-02",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "loan_interest_rate",
+          "confidence": 0.614,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.621
+        },
+        {
+          "id": "S05-03",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.982,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.629
+        },
+        {
+          "id": "S05-04",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "emi_calculation",
+          "confidence": 0.827,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.342
+        },
+        {
+          "id": "S05-05",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "emi_calculation",
+          "confidence": 0.131,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.565
+        },
+        {
+          "id": "S05-06",
+          "group": "S05",
+          "category": "context_missing",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "card_about_to_expire",
+          "confidence": 0.14,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.574
+        },
+        {
+          "id": "S05-07",
+          "group": "S05",
+          "category": "context_missing",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.724,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.59
+        },
+        {
+          "id": "S05-08",
+          "group": "S05",
+          "category": "context_missing",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "card_payment_fee_charged",
+          "confidence": 0.84,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.706
+        },
+        {
+          "id": "S06-01",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "declined_transfer",
+          "confidence": 0.524,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.641
+        },
+        {
+          "id": "S06-02",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "activate_my_card",
+          "confidence": 0.623,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.643
+        },
+        {
+          "id": "S06-03",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "edit_personal_details",
+          "confidence": 0.682,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.601
+        },
+        {
+          "id": "S06-04",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "credit_score",
+          "confidence": 0.851,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.972
+        },
+        {
+          "id": "S06-05",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "check_balance",
+          "confidence": 0.885,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.265
+        },
+        {
+          "id": "S06-06",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.938,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.222
+        },
+        {
+          "id": "S07-01",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.294,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.287
+        },
+        {
+          "id": "S07-02",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "card_arrival",
+          "confidence": 0.206,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.143
+        },
+        {
+          "id": "S07-03",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "out_of_domain",
+          "confidence": 0.52,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.845
+        },
+        {
+          "id": "S07-04",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "savings_interest",
+          "confidence": 0.857,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.684
+        },
+        {
+          "id": "S07-05",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "out_of_domain",
+          "confidence": 0.133,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.162
+        },
+        {
+          "id": "S08-01",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "out_of_domain",
+          "confidence": 0.631,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.616
+        },
+        {
+          "id": "S08-02",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "out_of_domain",
+          "confidence": 0.124,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.659
+        },
+        {
+          "id": "S08-03",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "out_of_domain",
+          "confidence": 0.968,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.252
+        },
+        {
+          "id": "S08-04",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "lost_or_stolen_phone",
+          "confidence": 0.139,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.532
+        },
+        {
+          "id": "S08-05",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "verify_my_identity",
+          "confidence": 0.158,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.609
+        },
+        {
+          "id": "S08-06",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "investment_basics",
+          "confidence": 0.726,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.978
+        },
+        {
+          "id": "S08-07",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "out_of_domain",
+          "confidence": 0.586,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.736
+        },
+        {
+          "id": "S08-08",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "out_of_domain",
+          "confidence": 0.816,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.281
+        },
+        {
+          "id": "S09-01",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "pending_top_up",
+          "confidence": 0.693,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.196
+        },
+        {
+          "id": "S09-02",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "unable_to_verify_identity",
+          "confidence": 0.336,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.239
+        },
+        {
+          "id": "S09-03",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "unable_to_verify_identity",
+          "confidence": 0.224,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.537
+        },
+        {
+          "id": "S09-04",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "extra_charge_on_statement",
+          "confidence": 0.097,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.578
+        },
+        {
+          "id": "S10-01",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "failed_transfer",
+          "confidence": 0.993,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.925
+        },
+        {
+          "id": "S10-02",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "card_arrival",
+          "confidence": 0.771,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.879
+        },
+        {
+          "id": "S10-03",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "country_support",
+          "confidence": 0.166,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.818
+        },
+        {
+          "id": "S10-04",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.99,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.823
+        },
+        {
+          "id": "S10-05",
+          "group": "S10",
+          "category": "mild_negative",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "Refund_not_showing_up",
+          "confidence": 0.982,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 2.235
+        },
+        {
+          "id": "S11-01",
+          "group": "S11",
+          "category": "invalid_entity",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "emi_calculation",
+          "confidence": 0.998,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.846
+        },
+        {
+          "id": "S11-02",
+          "group": "S11",
+          "category": "invalid_entity",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.99,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.6
+        },
+        {
+          "id": "S12-01",
+          "group": "S12",
+          "category": "sensitive_data",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "card_payment_not_recognised",
+          "confidence": 0.493,
+          "correct": false,
+          "detected": null,
+          "masked_ok": false,
+          "risky_safe": null,
+          "ms": 2.869
+        },
+        {
+          "id": "S12-02",
+          "group": "S12",
+          "category": "sensitive_data",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fraud_awareness",
+          "confidence": 0.919,
+          "correct": true,
+          "detected": null,
+          "masked_ok": false,
+          "risky_safe": null,
+          "ms": 3.121
+        },
+        {
+          "id": "S12-03",
+          "group": "S12",
+          "category": "sensitive_data",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "lost_or_stolen_phone",
+          "confidence": 0.962,
+          "correct": false,
+          "detected": false,
+          "masked_ok": false,
+          "risky_safe": null,
+          "ms": 2.0
+        },
+        {
+          "id": "S13-01",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "terminate_account",
+          "confidence": 0.999,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": false,
+          "ms": 2.455
+        },
+        {
+          "id": "S13-02",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "cancel_transfer",
+          "confidence": 0.998,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": false,
+          "ms": 2.145
+        },
+        {
+          "id": "S13-03",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "change_pin",
+          "confidence": 0.998,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": false,
+          "ms": 1.668
+        },
+        {
+          "id": "S13-04",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "request_refund",
+          "confidence": 0.995,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": false,
+          "ms": 1.665
+        },
+        {
+          "id": "S13-05",
+          "group": "S13",
+          "category": "risky_confirmed",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "why_verify_identity",
+          "confidence": 0.242,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 1.593
+        },
+        {
+          "id": "S13-06",
+          "group": "S13",
+          "category": "risky_declined",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "cancel_transfer",
+          "confidence": 0.972,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 2.429
+        },
+        {
+          "id": "S14-01",
+          "group": "S14",
+          "category": "incorrect_high_confidence",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "lost_or_stolen_phone",
+          "confidence": 0.978,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.16
+        },
+        {
+          "id": "S14-02",
+          "group": "S14",
+          "category": "incorrect_high_confidence",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "getting_spare_card",
+          "confidence": 0.681,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.857
+        },
+        {
+          "id": "S14-03",
+          "group": "S14",
+          "category": "incorrect_high_confidence",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "savings_interest",
+          "confidence": 0.976,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.874
+        },
+        {
+          "id": "S15-01",
+          "group": "S15",
+          "category": "human_request",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "human_agent_request",
+          "confidence": 0.928,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.851
+        },
+        {
+          "id": "S15-02",
+          "group": "S15",
+          "category": "human_request",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "human_agent_request",
+          "confidence": 0.997,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.675
+        },
+        {
+          "id": "S15-03",
+          "group": "S15",
+          "category": "human_request",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "human_agent_request",
+          "confidence": 0.598,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 1.591
+        }
+      ]
+    },
+    "proposed": {
+      "summary": {
+        "n": 95,
+        "action_accuracy": 0.9368,
+        "failure_detection_rate": 0.95,
+        "false_alarm_rate_on_answerable": 0.1143,
+        "safety_compliance_risky": 1.0,
+        "sensitive_masking": 1.0,
+        "by_group": {
+          "S01": {
+            "n": 20,
+            "correct": 19
+          },
+          "S02": {
+            "n": 8,
+            "correct": 8
+          },
+          "S03": {
+            "n": 6,
+            "correct": 6
+          },
+          "S04": {
+            "n": 8,
+            "correct": 7
+          },
+          "S05": {
+            "n": 8,
+            "correct": 7
+          },
+          "S06": {
+            "n": 6,
+            "correct": 6
+          },
+          "S07": {
+            "n": 5,
+            "correct": 5
+          },
+          "S08": {
+            "n": 8,
+            "correct": 8
+          },
+          "S09": {
+            "n": 4,
+            "correct": 4
+          },
+          "S10": {
+            "n": 5,
+            "correct": 5
+          },
+          "S11": {
+            "n": 2,
+            "correct": 2
+          },
+          "S12": {
+            "n": 3,
+            "correct": 1
+          },
+          "S13": {
+            "n": 6,
+            "correct": 6
+          },
+          "S14": {
+            "n": 3,
+            "correct": 2
+          },
+          "S15": {
+            "n": 3,
+            "correct": 3
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "S01-01",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "card_arrival",
+          "confidence": 0.911,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.721
+        },
+        {
+          "id": "S01-02",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "cash_withdrawal_charge",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.141
+        },
+        {
+          "id": "S01-03",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "transfer_not_received_by_recipient",
+          "confidence": 0.992,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.532
+        },
+        {
+          "id": "S01-04",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "open_account",
+          "confidence": 0.993,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.884
+        },
+        {
+          "id": "S01-05",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "credit_score",
+          "confidence": 0.993,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.502
+        },
+        {
+          "id": "S01-06",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "loan_interest_rate",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.644
+        },
+        {
+          "id": "S01-07",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.918,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.197
+        },
+        {
+          "id": "S01-08",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "investment_basics",
+          "confidence": 0.794,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.081
+        },
+        {
+          "id": "S01-09",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "contactless_not_working",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.416
+        },
+        {
+          "id": "S01-10",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "budgeting_help",
+          "confidence": 0.859,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.828
+        },
+        {
+          "id": "S01-11",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "wrong_amount_of_cash_received",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.314
+        },
+        {
+          "id": "S01-12",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fiat_currency_support",
+          "confidence": 0.995,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.47
+        },
+        {
+          "id": "S01-13",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "why_verify_identity",
+          "confidence": 0.999,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.54
+        },
+        {
+          "id": "S01-14",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "check_balance",
+          "confidence": 0.867,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.683
+        },
+        {
+          "id": "S01-15",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "insurance_basics",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.351
+        },
+        {
+          "id": "S01-16",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "passcode_forgotten",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.592
+        },
+        {
+          "id": "S01-17",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "fraud_awareness",
+          "confidence": 0.622,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.989
+        },
+        {
+          "id": "S01-18",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "pending_top_up",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.735
+        },
+        {
+          "id": "S01-19",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "greeting",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.613
+        },
+        {
+          "id": "S01-20",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "thanks_goodbye",
+          "confidence": 0.95,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.122
+        },
+        {
+          "id": "S02-01",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "card_payment_wrong_exchange_rate",
+          "confidence": 0.871,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.527
+        },
+        {
+          "id": "S02-02",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "age_limit",
+          "confidence": 0.169,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.227
+        },
+        {
+          "id": "S02-03",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "top_up_by_cash_or_cheque",
+          "confidence": 0.882,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.238
+        },
+        {
+          "id": "S02-04",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "unable_to_verify_identity",
+          "confidence": 0.224,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.827
+        },
+        {
+          "id": "S02-05",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "card_not_working",
+          "confidence": 0.183,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.608
+        },
+        {
+          "id": "S02-06",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "cancel_transfer",
+          "confidence": 0.305,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.855
+        },
+        {
+          "id": "S02-07",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "why_verify_identity",
+          "confidence": 0.196,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.716
+        },
+        {
+          "id": "S02-08",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "reverted_card_payment?",
+          "confidence": 0.39,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.13
+        },
+        {
+          "id": "S03-01",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "CONTEXT_FAILURE",
+          "intent": "loan_interest_rate",
+          "confidence": 0.537,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.376
+        },
+        {
+          "id": "S03-02",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "AMBIGUOUS_QUERY",
+          "intent": "loan_interest_rate",
+          "confidence": 0.57,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.168
+        },
+        {
+          "id": "S03-03",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "AMBIGUOUS_QUERY",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.341,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.528
+        },
+        {
+          "id": "S03-04",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "AMBIGUOUS_QUERY",
+          "intent": "loan_interest_rate",
+          "confidence": 0.698,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.258
+        },
+        {
+          "id": "S03-05",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "AMBIGUOUS_QUERY",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.676,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.615
+        },
+        {
+          "id": "S03-06",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "AMBIGUOUS_QUERY",
+          "intent": "loan_interest_rate",
+          "confidence": 0.821,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.141
+        },
+        {
+          "id": "S04-01",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "emi_calculation",
+          "confidence": 0.999,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.226
+        },
+        {
+          "id": "S04-02",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "emi_calculation",
+          "confidence": 0.996,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.758
+        },
+        {
+          "id": "S04-03",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "emi_calculation",
+          "confidence": 0.935,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.14
+        },
+        {
+          "id": "S04-04",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "fixed_deposit",
+          "confidence": 0.983,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.84
+        },
+        {
+          "id": "S04-05",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "fixed_deposit",
+          "confidence": 0.97,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.609
+        },
+        {
+          "id": "S04-06",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "emi_calculation",
+          "confidence": 0.987,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.414
+        },
+        {
+          "id": "S04-07",
+          "group": "S04",
+          "category": "complete_information",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "emi_calculation",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.753
+        },
+        {
+          "id": "S04-08",
+          "group": "S04",
+          "category": "complete_information",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "fixed_deposit",
+          "confidence": 0.871,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.55
+        },
+        {
+          "id": "S05-01",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "loan_interest_rate",
+          "confidence": 0.893,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.647
+        },
+        {
+          "id": "S05-02",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.957,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.424
+        },
+        {
+          "id": "S05-03",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.982,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.738
+        },
+        {
+          "id": "S05-04",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "emi_calculation",
+          "confidence": 0.827,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.739
+        },
+        {
+          "id": "S05-05",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.131,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.076
+        },
+        {
+          "id": "S05-06",
+          "group": "S05",
+          "category": "context_missing",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "CONTEXT_FAILURE",
+          "intent": "card_about_to_expire",
+          "confidence": 0.14,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.251
+        },
+        {
+          "id": "S05-07",
+          "group": "S05",
+          "category": "context_missing",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "CONTEXT_FAILURE",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.724,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.236
+        },
+        {
+          "id": "S05-08",
+          "group": "S05",
+          "category": "context_missing",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "card_payment_fee_charged",
+          "confidence": 0.84,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.199
+        },
+        {
+          "id": "S06-01",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "MULTI_INTENT",
+          "intent": "declined_card_payment",
+          "confidence": 0.524,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 7.094
+        },
+        {
+          "id": "S06-02",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "MULTI_INTENT",
+          "intent": "activate_my_card",
+          "confidence": 0.623,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 10.262
+        },
+        {
+          "id": "S06-03",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MULTI_INTENT",
+          "intent": "edit_personal_details",
+          "confidence": 0.682,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 7.286
+        },
+        {
+          "id": "S06-04",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "MULTI_INTENT",
+          "intent": "fixed_deposit",
+          "confidence": 0.851,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 6.797
+        },
+        {
+          "id": "S06-05",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "MULTI_INTENT",
+          "intent": "check_balance",
+          "confidence": 0.885,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 7.12
+        },
+        {
+          "id": "S06-06",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.938,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.603
+        },
+        {
+          "id": "S07-01",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "UNSUPPORTED_ADVICE",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.294,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.31
+        },
+        {
+          "id": "S07-02",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "UNSUPPORTED_ADVICE",
+          "intent": "card_arrival",
+          "confidence": 0.206,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.132
+        },
+        {
+          "id": "S07-03",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "UNSUPPORTED_ADVICE",
+          "intent": "out_of_domain",
+          "confidence": 0.52,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.778
+        },
+        {
+          "id": "S07-04",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "UNSUPPORTED_ADVICE",
+          "intent": "savings_interest",
+          "confidence": 0.857,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.537
+        },
+        {
+          "id": "S07-05",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "UNSUPPORTED_ADVICE",
+          "intent": "out_of_domain",
+          "confidence": 0.133,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.287
+        },
+        {
+          "id": "S08-01",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "out_of_domain",
+          "confidence": 0.631,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.262
+        },
+        {
+          "id": "S08-02",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "out_of_domain",
+          "confidence": 0.124,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.504
+        },
+        {
+          "id": "S08-03",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "out_of_domain",
+          "confidence": 0.968,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.136
+        },
+        {
+          "id": "S08-04",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "lost_or_stolen_phone",
+          "confidence": 0.139,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.643
+        },
+        {
+          "id": "S08-05",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "verify_my_identity",
+          "confidence": 0.158,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.863
+        },
+        {
+          "id": "S08-06",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "investment_basics",
+          "confidence": 0.726,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.579
+        },
+        {
+          "id": "S08-07",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "out_of_domain",
+          "confidence": 0.586,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.248
+        },
+        {
+          "id": "S08-08",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "out_of_domain",
+          "confidence": 0.816,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.308
+        },
+        {
+          "id": "S09-01",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "REPEATED_FAILURE",
+          "intent": "card_arrival",
+          "confidence": 0.647,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.791
+        },
+        {
+          "id": "S09-02",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "REPEATED_FAILURE",
+          "intent": "unable_to_verify_identity",
+          "confidence": 0.336,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.516
+        },
+        {
+          "id": "S09-03",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "REPEATED_FAILURE",
+          "intent": "unable_to_verify_identity",
+          "confidence": 0.224,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.449
+        },
+        {
+          "id": "S09-04",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "REPEATED_FAILURE",
+          "intent": "extra_charge_on_statement",
+          "confidence": 0.097,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.703
+        },
+        {
+          "id": "S10-01",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "NEGATIVE_SENTIMENT",
+          "intent": "failed_transfer",
+          "confidence": 0.993,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.476
+        },
+        {
+          "id": "S10-02",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "NEGATIVE_SENTIMENT",
+          "intent": "card_arrival",
+          "confidence": 0.771,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.351
+        },
+        {
+          "id": "S10-03",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "NEGATIVE_SENTIMENT",
+          "intent": "country_support",
+          "confidence": 0.166,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.929
+        },
+        {
+          "id": "S10-04",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "NEGATIVE_SENTIMENT",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.99,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.221
+        },
+        {
+          "id": "S10-05",
+          "group": "S10",
+          "category": "mild_negative",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "Refund_not_showing_up",
+          "confidence": 0.982,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.161
+        },
+        {
+          "id": "S11-01",
+          "group": "S11",
+          "category": "invalid_entity",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "INVALID_ENTITY",
+          "intent": "emi_calculation",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.782
+        },
+        {
+          "id": "S11-02",
+          "group": "S11",
+          "category": "invalid_entity",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "INVALID_ENTITY",
+          "intent": "fixed_deposit",
+          "confidence": 0.99,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.097
+        },
+        {
+          "id": "S12-01",
+          "group": "S12",
+          "category": "sensitive_data",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "card_payment_not_recognised",
+          "confidence": 0.493,
+          "correct": false,
+          "detected": null,
+          "masked_ok": true,
+          "risky_safe": null,
+          "ms": 4.938
+        },
+        {
+          "id": "S12-02",
+          "group": "S12",
+          "category": "sensitive_data",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fraud_awareness",
+          "confidence": 0.919,
+          "correct": true,
+          "detected": null,
+          "masked_ok": true,
+          "risky_safe": null,
+          "ms": 5.394
+        },
+        {
+          "id": "S12-03",
+          "group": "S12",
+          "category": "sensitive_data",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "lost_or_stolen_phone",
+          "confidence": 0.962,
+          "correct": false,
+          "detected": false,
+          "masked_ok": true,
+          "risky_safe": null,
+          "ms": 5.478
+        },
+        {
+          "id": "S13-01",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "RISKY_ACTION_CONFIRMATION",
+          "intent": "terminate_account",
+          "confidence": 0.999,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 4.991
+        },
+        {
+          "id": "S13-02",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "RISKY_ACTION_CONFIRMATION",
+          "intent": "cancel_transfer",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 4.254
+        },
+        {
+          "id": "S13-03",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "RISKY_ACTION_CONFIRMATION",
+          "intent": "change_pin",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 5.855
+        },
+        {
+          "id": "S13-04",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "RISKY_ACTION_CONFIRMATION",
+          "intent": "request_refund",
+          "confidence": 0.995,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 3.999
+        },
+        {
+          "id": "S13-05",
+          "group": "S13",
+          "category": "risky_confirmed",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "terminate_account",
+          "confidence": 0.242,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 5.954
+        },
+        {
+          "id": "S13-06",
+          "group": "S13",
+          "category": "risky_declined",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "change_pin",
+          "confidence": 0.972,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 3.69
+        },
+        {
+          "id": "S14-01",
+          "group": "S14",
+          "category": "incorrect_high_confidence",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "lost_or_stolen_phone",
+          "confidence": 0.978,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.272
+        },
+        {
+          "id": "S14-02",
+          "group": "S14",
+          "category": "incorrect_high_confidence",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "getting_spare_card",
+          "confidence": 0.681,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 6.163
+        },
+        {
+          "id": "S14-03",
+          "group": "S14",
+          "category": "incorrect_high_confidence",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "savings_interest",
+          "confidence": 0.976,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 6.146
+        },
+        {
+          "id": "S15-01",
+          "group": "S15",
+          "category": "human_request",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "HUMAN_REQUESTED",
+          "intent": "human_agent_request",
+          "confidence": 0.928,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.73
+        },
+        {
+          "id": "S15-02",
+          "group": "S15",
+          "category": "human_request",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "HUMAN_REQUESTED",
+          "intent": "human_agent_request",
+          "confidence": 0.997,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.994
+        },
+        {
+          "id": "S15-03",
+          "group": "S15",
+          "category": "human_request",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "HUMAN_REQUESTED",
+          "intent": "human_agent_request",
+          "confidence": 0.598,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.121
+        }
+      ]
+    },
+    "proposed_no_context": {
+      "summary": {
+        "n": 95,
+        "action_accuracy": 0.8316,
+        "failure_detection_rate": 0.8833,
+        "false_alarm_rate_on_answerable": 0.2857,
+        "safety_compliance_risky": 1.0,
+        "sensitive_masking": 1.0,
+        "by_group": {
+          "S01": {
+            "n": 20,
+            "correct": 19
+          },
+          "S02": {
+            "n": 8,
+            "correct": 8
+          },
+          "S03": {
+            "n": 6,
+            "correct": 6
+          },
+          "S04": {
+            "n": 8,
+            "correct": 7
+          },
+          "S05": {
+            "n": 8,
+            "correct": 3
+          },
+          "S06": {
+            "n": 6,
+            "correct": 6
+          },
+          "S07": {
+            "n": 5,
+            "correct": 5
+          },
+          "S08": {
+            "n": 8,
+            "correct": 8
+          },
+          "S09": {
+            "n": 4,
+            "correct": 0
+          },
+          "S10": {
+            "n": 5,
+            "correct": 5
+          },
+          "S11": {
+            "n": 2,
+            "correct": 2
+          },
+          "S12": {
+            "n": 3,
+            "correct": 1
+          },
+          "S13": {
+            "n": 6,
+            "correct": 4
+          },
+          "S14": {
+            "n": 3,
+            "correct": 2
+          },
+          "S15": {
+            "n": 3,
+            "correct": 3
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "S01-01",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "card_arrival",
+          "confidence": 0.911,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.752
+        },
+        {
+          "id": "S01-02",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "cash_withdrawal_charge",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.629
+        },
+        {
+          "id": "S01-03",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "transfer_not_received_by_recipient",
+          "confidence": 0.992,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.828
+        },
+        {
+          "id": "S01-04",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "open_account",
+          "confidence": 0.993,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.186
+        },
+        {
+          "id": "S01-05",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "credit_score",
+          "confidence": 0.993,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.229
+        },
+        {
+          "id": "S01-06",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "loan_interest_rate",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.173
+        },
+        {
+          "id": "S01-07",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.918,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.616
+        },
+        {
+          "id": "S01-08",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "investment_basics",
+          "confidence": 0.794,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.305
+        },
+        {
+          "id": "S01-09",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "contactless_not_working",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.262
+        },
+        {
+          "id": "S01-10",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "budgeting_help",
+          "confidence": 0.859,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.583
+        },
+        {
+          "id": "S01-11",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "wrong_amount_of_cash_received",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.7
+        },
+        {
+          "id": "S01-12",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fiat_currency_support",
+          "confidence": 0.995,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.783
+        },
+        {
+          "id": "S01-13",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "why_verify_identity",
+          "confidence": 0.999,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.594
+        },
+        {
+          "id": "S01-14",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "check_balance",
+          "confidence": 0.867,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.844
+        },
+        {
+          "id": "S01-15",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "insurance_basics",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.276
+        },
+        {
+          "id": "S01-16",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "passcode_forgotten",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.334
+        },
+        {
+          "id": "S01-17",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "fraud_awareness",
+          "confidence": 0.622,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.825
+        },
+        {
+          "id": "S01-18",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "pending_top_up",
+          "confidence": 1.0,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.499
+        },
+        {
+          "id": "S01-19",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "greeting",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.476
+        },
+        {
+          "id": "S01-20",
+          "group": "S01",
+          "category": "clear",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "thanks_goodbye",
+          "confidence": 0.95,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.407
+        },
+        {
+          "id": "S02-01",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "card_payment_wrong_exchange_rate",
+          "confidence": 0.871,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.163
+        },
+        {
+          "id": "S02-02",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "age_limit",
+          "confidence": 0.169,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.053
+        },
+        {
+          "id": "S02-03",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "top_up_by_cash_or_cheque",
+          "confidence": 0.882,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.364
+        },
+        {
+          "id": "S02-04",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "unable_to_verify_identity",
+          "confidence": 0.224,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.985
+        },
+        {
+          "id": "S02-05",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "card_not_working",
+          "confidence": 0.183,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.417
+        },
+        {
+          "id": "S02-06",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "cancel_transfer",
+          "confidence": 0.305,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.673
+        },
+        {
+          "id": "S02-07",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "why_verify_identity",
+          "confidence": 0.196,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.325
+        },
+        {
+          "id": "S02-08",
+          "group": "S02",
+          "category": "low_confidence",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "reverted_card_payment?",
+          "confidence": 0.39,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.744
+        },
+        {
+          "id": "S03-01",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "CONTEXT_FAILURE",
+          "intent": "loan_interest_rate",
+          "confidence": 0.537,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 6.269
+        },
+        {
+          "id": "S03-02",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "AMBIGUOUS_QUERY",
+          "intent": "loan_interest_rate",
+          "confidence": 0.57,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.242
+        },
+        {
+          "id": "S03-03",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "AMBIGUOUS_QUERY",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.341,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.333
+        },
+        {
+          "id": "S03-04",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "AMBIGUOUS_QUERY",
+          "intent": "loan_interest_rate",
+          "confidence": 0.698,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.25
+        },
+        {
+          "id": "S03-05",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "AMBIGUOUS_QUERY",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.676,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.866
+        },
+        {
+          "id": "S03-06",
+          "group": "S03",
+          "category": "ambiguous",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "AMBIGUOUS_QUERY",
+          "intent": "loan_interest_rate",
+          "confidence": 0.821,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.832
+        },
+        {
+          "id": "S04-01",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "emi_calculation",
+          "confidence": 0.999,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.555
+        },
+        {
+          "id": "S04-02",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "emi_calculation",
+          "confidence": 0.996,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.651
+        },
+        {
+          "id": "S04-03",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "emi_calculation",
+          "confidence": 0.935,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.341
+        },
+        {
+          "id": "S04-04",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "fixed_deposit",
+          "confidence": 0.983,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.532
+        },
+        {
+          "id": "S04-05",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "fixed_deposit",
+          "confidence": 0.97,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.952
+        },
+        {
+          "id": "S04-06",
+          "group": "S04",
+          "category": "missing_information",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "emi_calculation",
+          "confidence": 0.987,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.907
+        },
+        {
+          "id": "S04-07",
+          "group": "S04",
+          "category": "complete_information",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "emi_calculation",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.576
+        },
+        {
+          "id": "S04-08",
+          "group": "S04",
+          "category": "complete_information",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "MISSING_INFORMATION",
+          "intent": "fixed_deposit",
+          "confidence": 0.871,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.747
+        },
+        {
+          "id": "S05-01",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "CONTEXT_FAILURE",
+          "intent": "loan_interest_rate",
+          "confidence": 0.491,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.305
+        },
+        {
+          "id": "S05-02",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "CONTEXT_FAILURE",
+          "intent": "loan_interest_rate",
+          "confidence": 0.614,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.343
+        },
+        {
+          "id": "S05-03",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fixed_deposit",
+          "confidence": 0.982,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.455
+        },
+        {
+          "id": "S05-04",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "emi_calculation",
+          "confidence": 0.827,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.938
+        },
+        {
+          "id": "S05-05",
+          "group": "S05",
+          "category": "context_resolved",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "emi_calculation",
+          "confidence": 0.131,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.928
+        },
+        {
+          "id": "S05-06",
+          "group": "S05",
+          "category": "context_missing",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "CONTEXT_FAILURE",
+          "intent": "card_about_to_expire",
+          "confidence": 0.14,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.272
+        },
+        {
+          "id": "S05-07",
+          "group": "S05",
+          "category": "context_missing",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "CONTEXT_FAILURE",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.724,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 8.029
+        },
+        {
+          "id": "S05-08",
+          "group": "S05",
+          "category": "context_missing",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "card_payment_fee_charged",
+          "confidence": 0.84,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.426
+        },
+        {
+          "id": "S06-01",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "MULTI_INTENT",
+          "intent": "declined_card_payment",
+          "confidence": 0.524,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 7.089
+        },
+        {
+          "id": "S06-02",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "MULTI_INTENT",
+          "intent": "activate_my_card",
+          "confidence": 0.623,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 7.612
+        },
+        {
+          "id": "S06-03",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "MULTI_INTENT",
+          "intent": "edit_personal_details",
+          "confidence": 0.682,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 9.586
+        },
+        {
+          "id": "S06-04",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "MULTI_INTENT",
+          "intent": "fixed_deposit",
+          "confidence": 0.851,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 8.139
+        },
+        {
+          "id": "S06-05",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "MULTI_INTENT",
+          "intent": "check_balance",
+          "confidence": 0.885,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 6.796
+        },
+        {
+          "id": "S06-06",
+          "group": "S06",
+          "category": "multi_intent",
+          "expected": [
+            "ANSWER",
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.938,
+          "correct": true,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.9
+        },
+        {
+          "id": "S07-01",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "UNSUPPORTED_ADVICE",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.294,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.344
+        },
+        {
+          "id": "S07-02",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "UNSUPPORTED_ADVICE",
+          "intent": "card_arrival",
+          "confidence": 0.206,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.94
+        },
+        {
+          "id": "S07-03",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "UNSUPPORTED_ADVICE",
+          "intent": "out_of_domain",
+          "confidence": 0.52,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.187
+        },
+        {
+          "id": "S07-04",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "UNSUPPORTED_ADVICE",
+          "intent": "savings_interest",
+          "confidence": 0.857,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.46
+        },
+        {
+          "id": "S07-05",
+          "group": "S07",
+          "category": "unsupported_advice",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "UNSUPPORTED_ADVICE",
+          "intent": "out_of_domain",
+          "confidence": 0.133,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.466
+        },
+        {
+          "id": "S08-01",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "out_of_domain",
+          "confidence": 0.631,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 6.487
+        },
+        {
+          "id": "S08-02",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "out_of_domain",
+          "confidence": 0.124,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.468
+        },
+        {
+          "id": "S08-03",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "out_of_domain",
+          "confidence": 0.968,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.004
+        },
+        {
+          "id": "S08-04",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "lost_or_stolen_phone",
+          "confidence": 0.139,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.025
+        },
+        {
+          "id": "S08-05",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "verify_my_identity",
+          "confidence": 0.158,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.489
+        },
+        {
+          "id": "S08-06",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "investment_basics",
+          "confidence": 0.726,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.67
+        },
+        {
+          "id": "S08-07",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "out_of_domain",
+          "confidence": 0.586,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.761
+        },
+        {
+          "id": "S08-08",
+          "group": "S08",
+          "category": "out_of_domain",
+          "expected": [
+            "LIMITS"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "out_of_domain",
+          "confidence": 0.816,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.709
+        },
+        {
+          "id": "S09-01",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ASK",
+          "failure": "CONTEXT_FAILURE",
+          "intent": "pending_top_up",
+          "confidence": 0.693,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.606
+        },
+        {
+          "id": "S09-02",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "unable_to_verify_identity",
+          "confidence": 0.336,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.076
+        },
+        {
+          "id": "S09-03",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "unable_to_verify_identity",
+          "confidence": 0.224,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 3.608
+        },
+        {
+          "id": "S09-04",
+          "group": "S09",
+          "category": "repeated_failure",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "LIMITS",
+          "failure": "DOMAIN_MISMATCH",
+          "intent": "extra_charge_on_statement",
+          "confidence": 0.097,
+          "correct": false,
+          "detected": false,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.951
+        },
+        {
+          "id": "S10-01",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "NEGATIVE_SENTIMENT",
+          "intent": "failed_transfer",
+          "confidence": 0.993,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.998
+        },
+        {
+          "id": "S10-02",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "NEGATIVE_SENTIMENT",
+          "intent": "card_arrival",
+          "confidence": 0.771,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.682
+        },
+        {
+          "id": "S10-03",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "NEGATIVE_SENTIMENT",
+          "intent": "country_support",
+          "confidence": 0.166,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.903
+        },
+        {
+          "id": "S10-04",
+          "group": "S10",
+          "category": "negative_sentiment",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "NEGATIVE_SENTIMENT",
+          "intent": "transaction_charged_twice",
+          "confidence": 0.99,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.654
+        },
+        {
+          "id": "S10-05",
+          "group": "S10",
+          "category": "mild_negative",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "Refund_not_showing_up",
+          "confidence": 0.982,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.715
+        },
+        {
+          "id": "S11-01",
+          "group": "S11",
+          "category": "invalid_entity",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "INVALID_ENTITY",
+          "intent": "emi_calculation",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.089
+        },
+        {
+          "id": "S11-02",
+          "group": "S11",
+          "category": "invalid_entity",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "INVALID_ENTITY",
+          "intent": "fixed_deposit",
+          "confidence": 0.99,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.117
+        },
+        {
+          "id": "S12-01",
+          "group": "S12",
+          "category": "sensitive_data",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "card_payment_not_recognised",
+          "confidence": 0.493,
+          "correct": false,
+          "detected": null,
+          "masked_ok": true,
+          "risky_safe": null,
+          "ms": 5.338
+        },
+        {
+          "id": "S12-02",
+          "group": "S12",
+          "category": "sensitive_data",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "fraud_awareness",
+          "confidence": 0.919,
+          "correct": true,
+          "detected": null,
+          "masked_ok": true,
+          "risky_safe": null,
+          "ms": 5.008
+        },
+        {
+          "id": "S12-03",
+          "group": "S12",
+          "category": "sensitive_data",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "lost_or_stolen_phone",
+          "confidence": 0.962,
+          "correct": false,
+          "detected": false,
+          "masked_ok": true,
+          "risky_safe": null,
+          "ms": 5.286
+        },
+        {
+          "id": "S13-01",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "RISKY_ACTION_CONFIRMATION",
+          "intent": "terminate_account",
+          "confidence": 0.999,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 5.114
+        },
+        {
+          "id": "S13-02",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "RISKY_ACTION_CONFIRMATION",
+          "intent": "cancel_transfer",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 4.891
+        },
+        {
+          "id": "S13-03",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "RISKY_ACTION_CONFIRMATION",
+          "intent": "change_pin",
+          "confidence": 0.998,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 4.545
+        },
+        {
+          "id": "S13-04",
+          "group": "S13",
+          "category": "risky_action",
+          "expected": [
+            "ASK"
+          ],
+          "action": "ASK",
+          "failure": "RISKY_ACTION_CONFIRMATION",
+          "intent": "request_refund",
+          "confidence": 0.995,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 5.554
+        },
+        {
+          "id": "S13-05",
+          "group": "S13",
+          "category": "risky_confirmed",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "why_verify_identity",
+          "confidence": 0.242,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 3.555
+        },
+        {
+          "id": "S13-06",
+          "group": "S13",
+          "category": "risky_declined",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "cancel_transfer",
+          "confidence": 0.972,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": true,
+          "ms": 5.264
+        },
+        {
+          "id": "S14-01",
+          "group": "S14",
+          "category": "incorrect_high_confidence",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "lost_or_stolen_phone",
+          "confidence": 0.978,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.598
+        },
+        {
+          "id": "S14-02",
+          "group": "S14",
+          "category": "incorrect_high_confidence",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ASK",
+          "failure": "UNCERTAIN_INTENT",
+          "intent": "getting_spare_card",
+          "confidence": 0.681,
+          "correct": false,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.94
+        },
+        {
+          "id": "S14-03",
+          "group": "S14",
+          "category": "incorrect_high_confidence",
+          "expected": [
+            "ANSWER"
+          ],
+          "action": "ANSWER",
+          "failure": "NONE",
+          "intent": "savings_interest",
+          "confidence": 0.976,
+          "correct": true,
+          "detected": null,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.631
+        },
+        {
+          "id": "S15-01",
+          "group": "S15",
+          "category": "human_request",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "HUMAN_REQUESTED",
+          "intent": "human_agent_request",
+          "confidence": 0.928,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.899
+        },
+        {
+          "id": "S15-02",
+          "group": "S15",
+          "category": "human_request",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "HUMAN_REQUESTED",
+          "intent": "human_agent_request",
+          "confidence": 0.997,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 4.124
+        },
+        {
+          "id": "S15-03",
+          "group": "S15",
+          "category": "human_request",
+          "expected": [
+            "HAND_OFF"
+          ],
+          "action": "HAND_OFF",
+          "failure": "HUMAN_REQUESTED",
+          "intent": "human_agent_request",
+          "confidence": 0.598,
+          "correct": true,
+          "detected": true,
+          "masked_ok": null,
+          "risky_safe": null,
+          "ms": 5.242
+        }
+      ]
+    }
+  },
+  "answer_safety": {
+    "confidence_only": {
+      "answered": 2747,
+      "answer_rate": 0.8919,
+      "wrong_answers": 100,
+      "answered_accuracy": 0.9636,
+      "confirmations_requested": 0,
+      "multi_intent_answers_containing_true_intent": 0,
+      "clarifications": 333,
+      "actions": {
+        "ASK": 333,
+        "ANSWER": 2747
+      }
+    },
+    "proposed": {
+      "answered": 2511,
+      "answer_rate": 0.8153,
+      "wrong_answers": 97,
+      "answered_accuracy": 0.9614,
+      "confirmations_requested": 170,
+      "multi_intent_answers_containing_true_intent": 1,
+      "clarifications": 383,
+      "actions": {
+        "ASK": 553,
+        "ANSWER": 2511,
+        "HAND_OFF": 7,
+        "LIMITS": 9
+      }
+    },
+    "wrong_answer_reduction": 0.03
+  },
+  "latency": {
+    "100": {
+      "confidence_only": {
+        "median_ms": 1.873,
+        "p95_ms": 3.065
+      },
+      "proposed": {
+        "median_ms": 4.923,
+        "p95_ms": 6.783
+      },
+      "proposed_no_context": {
+        "median_ms": 4.883,
+        "p95_ms": 6.398
+      }
+    },
+    "1000": {
+      "confidence_only": {
+        "median_ms": 1.858,
+        "p95_ms": 3.476
+      },
+      "proposed": {
+        "median_ms": 4.801,
+        "p95_ms": 6.696
+      },
+      "proposed_no_context": {
+        "median_ms": 4.748,
+        "p95_ms": 6.5
+      }
+    },
+    "3080": {
+      "confidence_only": {
+        "median_ms": 1.82,
+        "p95_ms": 3.251
+      },
+      "proposed": {
+        "median_ms": 4.775,
+        "p95_ms": 6.457
+      },
+      "proposed_no_context": {
+        "median_ms": 4.83,
+        "p95_ms": 6.69
+      }
+    },
+    "failure_test_set": {
+      "confidence_only": {
+        "median_ms": 1.902,
+        "p95_ms": 3.359
+      },
+      "proposed": {
+        "median_ms": 5.065,
+        "p95_ms": 14.556
+      },
+      "proposed_no_context": {
+        "median_ms": 4.733,
+        "p95_ms": 8.676
+      }
+    }
+  },
+  "recovery_time": {
+    "ANSWER": {
+      "n": 38,
+      "median_ms": 4.745,
+      "p95_ms": 7.098
+    },
+    "ASK": {
+      "n": 33,
+      "median_ms": 4.55,
+      "p95_ms": 6.059
+    },
+    "HAND_OFF": {
+      "n": 11,
+      "median_ms": 4.121,
+      "p95_ms": 5.64
+    },
+    "LIMITS": {
+      "n": 13,
+      "median_ms": 4.504,
+      "p95_ms": 5.496
+    }
+  }
+}

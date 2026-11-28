@@ -1,0 +1,41 @@
+text,intent
+what are fixed and variable expenses,budgeting_help
+i can't make it to the end of the month,budgeting_help
+how do i see my available funds,check_balance
+my balance please,check_balance
+how do i view my account balance online,check_balance
+i have no credit history what do i do,credit_score
+what is a good cibil score,credit_score
+how to reduce my emi,emi_calculation
+how much emi for a home loan of 30 lakh,emi_calculation
+monthly emi please,emi_calculation
+minimum amount for a fixed deposit,fixed_deposit
+open fd online,fixed_deposit
+how to avoid online fraud,fraud_awareness
+a job offer asked me to pay a fee,fraud_awareness
+hii,greeting
+hi i need help,greeting
+i want to speak to the bank staff,human_agent_request
+can i speak to a real person,human_agent_request
+is insurance an investment,insurance_basics
+should i buy insurance or invest,insurance_basics
+how do stocks work,investment_basics
+what are the risks of investing,investment_basics
+tell me about mudra loans,loan_information
+my loan application got rejected why,loan_information
+can i prepay my loan,loan_information
+loan interest rates today,loan_interest_rate
+what is a good interest rate for a loan,loan_interest_rate
+home loan interest rate for women,loan_interest_rate
+open a savings account online,open_account
+what is kyc for opening an account,open_account
+what is the meaning of life,out_of_domain
+what is the capital of france,out_of_domain
+how do i reset my wifi router,out_of_domain
+i have a headache what medicine should i take,out_of_domain
+who is the prime minister,out_of_domain
+how to earn more interest on savings,savings_interest
+do i get interest on my savings,savings_interest
+how much should i save every month,savings_interest
+see you,thanks_goodbye
+ok thanks,thanks_goodbye

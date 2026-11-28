@@ -1,0 +1,81 @@
+text,intent
+help me budget my income,budgeting_help
+how to save money from salary,budgeting_help
+how to budget as a student,budgeting_help
+money management tips,budgeting_help
+how much should i spend on rent,budgeting_help
+what is my account balance,check_balance
+check my balance,check_balance
+i want to know my balance,check_balance
+is there a way to check balance by sms,check_balance
+can you tell me the balance in my salary account,check_balance
+show me my current balance,check_balance
+does closing a credit card hurt my score,credit_score
+what is a credit score,credit_score
+minimum credit score for a home loan,credit_score
+how do i check my cibil score,credit_score
+what does emi mean,emi_calculation
+emi for education loan of 4 lakh,emi_calculation
+what will be the monthly payment on my car loan,emi_calculation
+loan of 3 lakh rupees 10 percent 4 years emi,emi_calculation
+emi for 50000 at 14 percent for 12 months,emi_calculation
+fd maturity calculator,fixed_deposit
+how is fd interest paid,fixed_deposit
+what happens when my fd matures,fixed_deposit
+what is a fixed deposit,fixed_deposit
+what is the penalty for premature fd withdrawal,fixed_deposit
+how do i spot a phishing link,fraud_awareness
+what is upi fraud,fraud_awareness
+lottery message says i won money,fraud_awareness
+fake customer care number scam,fraud_awareness
+someone sent me a link to update kyc,fraud_awareness
+hi finbuddy how are you,greeting
+namaste,greeting
+hey there,greeting
+morning,greeting
+talk to customer support,human_agent_request
+escalate this,human_agent_request
+connect me to an agent,human_agent_request
+i want to talk to a human,human_agent_request
+what is a cashless hospital,insurance_basics
+how does insurance work,insurance_basics
+how to claim insurance,insurance_basics
+what is ayushman bharat,insurance_basics
+how does compounding work in investing,investment_basics
+what is nifty,investment_basics
+what is ppf,investment_basics
+what is nav in mutual funds,investment_basics
+what is gold investment,investment_basics
+what is loan tenure,loan_information
+loan eligibility criteria,loan_information
+what is debt to income ratio,loan_information
+can i get a loan with low income,loan_information
+how do i close my loan early,loan_information
+can i get a loan without a credit history,loan_information
+fixed vs floating interest rate on loans,loan_interest_rate
+can i negotiate my loan interest rate,loan_interest_rate
+what is the interest on a mudra loan,loan_interest_rate
+what is the interest on an education loan,loan_interest_rate
+what is the interest rate for a loan against fd,loan_interest_rate
+open a new account,open_account
+steps to open bank account,open_account
+can a migrant worker open a bank account,open_account
+can i open an account with aadhaar only,open_account
+how do i file for divorce,out_of_domain
+play a song,out_of_domain
+how do i fix my wifi,out_of_domain
+how to lose weight,out_of_domain
+football score,out_of_domain
+is it going to rain,out_of_domain
+recipe for pasta,out_of_domain
+book a train ticket,out_of_domain
+how tall is mount everest,out_of_domain
+tips to save money on a small income,savings_interest
+how is savings account interest calculated,savings_interest
+what is simple interest vs compound interest,savings_interest
+what interest will 10000 earn in savings,savings_interest
+how does compounding help my savings,savings_interest
+thanks bye,thanks_goodbye
+thank you,thanks_goodbye
+bye bye,thanks_goodbye
+thank you so much,thanks_goodbye

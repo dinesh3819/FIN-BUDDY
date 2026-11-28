@@ -1,0 +1,153 @@
+{
+  "_about": "Project-specific FinBuddy intent extension. Banking77 covers card/transfer/top-up operations but not loans, savings, interest, budgeting or account opening, which the report lists in the target domain. Written by the project team; split 70/10/20 into train/validation/test by scripts/prepare_data.py.",
+  "check_balance": [
+    "what is my account balance", "how much money do i have in my account", "check my balance",
+    "show me my current balance", "how do i check my bank balance", "can i see how much is left in my savings account",
+    "balance enquiry please", "what's the available balance in my account", "how can i know my balance without going to the bank",
+    "is there a way to check balance by sms", "how much do i have left", "tell me my account balance",
+    "where can i see my balance in the app", "can i check my balance at an atm", "missed call number for balance enquiry",
+    "how to check balance using upi app", "i want to know my balance", "what's my remaining balance",
+    "how do i view my account balance online", "can you tell me the balance in my salary account",
+    "check balance of my savings account", "how do i see my available funds", "my balance please",
+    "how to do balance enquiry", "how much money is in my bank", "steps to check account balance on phone",
+    "can i check balance through net banking", "is my balance shown in the passbook", "how to find out my balance",
+    "what's the money left in my account right now", "balance check", "how do i check how much money i have"
+  ],
+  "loan_information": [
+    "how do i apply for a personal loan", "what documents are needed for a home loan", "am i eligible for a loan",
+    "how to get a loan from the bank", "what types of loans are available", "can i get a loan with low income",
+    "what is the process for an education loan", "how long does loan approval take", "i want to take a car loan",
+    "what is a gold loan", "loan eligibility criteria", "how much loan can i get on my salary",
+    "can a street vendor get a loan", "what is a collateral free loan", "tell me about mudra loans",
+    "difference between secured and unsecured loan", "how to apply for a home loan online", "what is loan tenure",
+    "can i prepay my loan", "what happens if i miss a loan payment", "how do i close my loan early",
+    "what is a loan processing fee", "is it safe to take a loan from an app", "how do i get a small business loan",
+    "what is a guarantor for a loan", "can i get a loan without a credit history", "what is debt to income ratio",
+    "should i take a loan for a wedding", "how to compare loan offers", "my loan application got rejected why",
+    "tell me about loans", "explain how loans work"
+  ],
+  "loan_interest_rate": [
+    "what is the interest rate on a home loan", "current personal loan interest rate", "how much interest will i pay on a car loan",
+    "what is the interest on an education loan", "gold loan interest rate", "why is personal loan interest so high",
+    "what is a good interest rate for a loan", "fixed vs floating interest rate on loans", "how is loan interest calculated",
+    "what rate of interest does the bank charge for a business loan", "loan interest rates today", "interest rate for a two wheeler loan",
+    "what is the annual percentage rate on a loan", "does a higher credit score reduce loan interest", "what is the interest on a mudra loan",
+    "how much interest for a 5 lakh personal loan", "what is reducing balance interest", "what is flat interest rate",
+    "can i negotiate my loan interest rate", "home loan interest rate for women", "what interest do loan apps charge",
+    "interest charged on overdue loan emi", "is 18 percent interest on a loan too high", "what is the interest rate for a loan against fd",
+    "how does repo rate affect loan interest", "interest on a loan per month"
+  ],
+  "emi_calculation": [
+    "calculate my emi", "what will be my emi for a 5 lakh loan", "how is emi calculated",
+    "emi for 10 lakh at 9 percent for 5 years", "what is an emi", "how much emi for a home loan of 30 lakh",
+    "monthly installment for a personal loan of 2 lakh at 12% for 3 years", "emi calculator", "how to reduce my emi",
+    "what will be the monthly payment on my car loan", "emi for 50000 at 14 percent for 12 months", "can you work out my emi",
+    "how much will i pay every month for the loan", "emi on 1 lakh loan for 2 years at 11%", "what is the emi formula",
+    "loan of 3 lakh rupees 10 percent 4 years emi", "how much monthly payment for 8 lakh loan", "what does emi mean",
+    "is a longer tenure emi better", "emi for education loan of 4 lakh", "how to calculate monthly installment",
+    "my emi for 20 lakh home loan over 20 years at 8.5%", "find emi for rs 75000 at 15% for 18 months", "what is pre emi",
+    "compute the installment on my loan", "monthly emi please"
+  ],
+  "savings_interest": [
+    "what is the interest rate on a savings account", "how much interest does my savings account earn", "how is savings account interest calculated",
+    "which bank gives highest savings interest", "do i get interest on my savings", "what is compound interest",
+    "how does compounding help my savings", "savings account interest rate", "is savings interest taxable",
+    "how often is interest credited to savings account", "what interest will 10000 earn in savings", "how to earn more interest on savings",
+    "what is simple interest vs compound interest", "interest on savings per year", "why is my savings interest so low",
+    "explain compound interest with an example", "how much will my savings grow", "what is the rule of 72",
+    "do zero balance accounts pay interest", "interest on recurring deposit", "what is a recurring deposit",
+    "how to start saving money", "how much should i save every month", "what is an emergency fund",
+    "tips to save money on a small income", "how do i build savings"
+  ],
+  "fixed_deposit": [
+    "what is a fixed deposit", "fd interest rate", "how do i open a fixed deposit", "what will my fd be worth after 5 years",
+    "can i break my fd early", "fd maturity amount for 1 lakh at 7% for 3 years", "is fd safe", "fixed deposit vs recurring deposit",
+    "what is the penalty for premature fd withdrawal", "senior citizen fd rates", "minimum amount for a fixed deposit",
+    "can i take a loan against my fd", "how is fd interest paid", "tax saving fixed deposit", "how long should i keep an fd",
+    "is fd interest taxable", "what is a cumulative fd", "fd maturity calculator", "open fd online",
+    "how much interest will my fixed deposit earn", "what happens when my fd matures", "auto renewal of fixed deposit",
+    "is fd better than savings account", "which tenure gives best fd rate", "fd for 6 months"
+  ],
+  "budgeting_help": [
+    "how do i make a budget", "help me plan my monthly expenses", "what is the 50 30 20 rule", "i spend too much money every month",
+    "how to manage money with irregular income", "how do i track my spending", "budget for a family of four",
+    "how to stop overspending", "how to plan expenses on a daily wage", "what is a household budget",
+    "how much should i spend on rent", "tips to manage money", "how to save money from salary", "i can't make it to the end of the month",
+    "how to budget as a student", "how do i cut my expenses", "what are fixed and variable expenses", "help me budget my income",
+    "how to manage seasonal income", "create a simple budget plan", "how to reduce debt", "should i pay off debt or save first",
+    "how to avoid running out of money", "money management tips", "how to plan for festival expenses"
+  ],
+  "credit_score": [
+    "what is a credit score", "how do i check my cibil score", "how to improve my credit score", "what is a good cibil score",
+    "why did my credit score drop", "does checking my score reduce it", "how long does it take to build credit",
+    "what affects my credit score", "i have no credit history what do i do", "does a late emi affect cibil",
+    "what is a credit report", "how to fix errors in my credit report", "minimum credit score for a home loan",
+    "does closing a credit card hurt my score", "what is credit utilization", "free credit score check",
+    "my cibil score is 600 is that bad", "how do lenders use credit score", "what is cibil", "how to build credit from scratch",
+    "will a loan settlement hurt my credit", "how many points does a missed payment cost"
+  ],
+  "insurance_basics": [
+    "what is health insurance", "do i need life insurance", "what is term insurance", "how does insurance work",
+    "what is an insurance premium", "difference between term and endowment plan", "what is pmjjby", "what is pmsby accident insurance",
+    "how much life cover do i need", "what is a deductible", "how to claim insurance", "is crop insurance useful",
+    "what is ayushman bharat", "should i buy insurance or invest", "what is a nominee in insurance", "what does sum assured mean",
+    "is insurance an investment", "cheap insurance for low income families", "what is a waiting period in health insurance",
+    "what is a cashless hospital", "how to choose health insurance", "what does insurance not cover"
+  ],
+  "investment_basics": [
+    "what is a mutual fund", "what is sip", "how do stocks work", "what is the share market", "what is diversification",
+    "what is risk and return", "what is an index fund", "how does a sip work", "what is nav in mutual funds",
+    "what is inflation and how does it affect savings", "what is ppf", "what is the difference between saving and investing",
+    "what is a demat account", "what is a bond", "what is the sensex", "what is nifty", "what are the risks of investing",
+    "what is long term investing", "what is gold investment", "what is an expense ratio", "how does compounding work in investing",
+    "what is a ponzi scheme", "what is nps", "what are dividends", "how do i start investing with small money"
+  ],
+  "fraud_awareness": [
+    "i got an sms saying my account will be blocked is it fake", "someone called asking for my otp", "is this message a scam",
+    "how do i spot a phishing link", "a person asked me to scan a qr code to receive money", "what is upi fraud",
+    "i received a call from the bank asking for my pin", "how to avoid online fraud", "is it safe to share otp",
+    "someone sent me a link to update kyc", "what is vishing", "fake customer care number scam", "lottery message says i won money",
+    "how to report a cyber fraud", "what is the cyber crime helpline", "how to know if a website is fake",
+    "a job offer asked me to pay a fee", "someone asked for remote access to my phone", "what is sim swap fraud",
+    "how to stay safe from loan app harassment", "is this upi collect request fraud", "message says click here to get refund",
+    "what should i do if i shared my otp", "how do scammers steal money"
+  ],
+  "open_account": [
+    "how do i open a bank account", "what documents do i need to open an account", "can i open an account without pan",
+    "what is a zero balance account", "how to open a jan dhan account", "open a savings account online",
+    "can i open an account with only aadhaar", "what is a basic savings bank deposit account", "minimum age to open a bank account",
+    "how to open a joint account", "can a migrant worker open a bank account", "what is kyc for opening an account",
+    "which account should i open savings or current", "how long does account opening take", "can i open an account with aadhaar only",
+    "what is a small account", "documents for a current account", "how to open account for my child",
+    "do i need an address proof for an account", "steps to open bank account", "what is video kyc", "open a new account"
+  ],
+  "greeting": [
+    "hi", "hello", "hey there", "good morning", "good evening", "namaste", "hello finbuddy", "hi there",
+    "hey", "good afternoon", "hello how are you", "hii", "hey buddy", "greetings", "hola", "yo", "hi finbuddy how are you",
+    "hello can you help me", "hi i need help", "morning"
+  ],
+  "thanks_goodbye": [
+    "thank you", "thanks", "thanks a lot", "that helped thanks", "bye", "goodbye", "see you", "thank you so much",
+    "ok thanks", "great thanks for the help", "that's all", "cheers", "thanks bye", "awesome thank you", "perfect thanks",
+    "no that's it", "bye bye", "thank you very much", "got it thanks", "done thanks"
+  ],
+  "human_agent_request": [
+    "i want to talk to a human", "connect me to an agent", "can i speak to a real person", "transfer me to customer care",
+    "i need a human", "let me talk to someone", "get me a support agent", "i want to speak to the bank staff",
+    "is there a person i can chat with", "human please", "talk to customer support", "speak to a representative",
+    "this bot is not helping let me talk to a person", "call me back", "i want a mentor", "connect me with a counsellor",
+    "escalate this", "i want to complain to a person", "agent please", "live support"
+  ],
+  "out_of_domain": [
+    "what is the weather today", "tell me a joke", "who won the cricket match", "recommend a good movie", "how do i cook biryani",
+    "write a python program", "what is the capital of france", "play a song", "how tall is mount everest", "write me a poem",
+    "what's the time", "who is the prime minister", "translate hello to french", "i have a headache what medicine should i take",
+    "how do i fix my wifi", "what is photosynthesis", "help me with my homework", "how to lose weight", "best phone under 20000",
+    "how do i file for divorce", "book a train ticket", "what is the meaning of life", "who are you dating", "sing a song",
+    "how to learn guitar", "football score", "what is javascript", "tell me a story", "how many legs does a spider have",
+    "can you draw a picture", "what's the news today", "recipe for pasta", "how to grow tomatoes", "is it going to rain",
+    "how do i become a doctor", "which car should i buy", "fix my laptop", "how to make tea", "who invented the telephone",
+    "what are you", "write an essay on pollution", "how far is the moon", "suggest a holiday destination", "how do i reset my wifi router",
+    "what is quantum physics", "what is 2 plus 2"
+  ]
+}

@@ -1,0 +1,6 @@
+# Tests, linting and dataset preparation.
+-r requirements.txt
+pytest>=8.0
+ruff>=0.8
+pandas>=2.1      # scripts/prepare_data.py (reads the PhraseBank parquet release)
+pyarrow>=15

@@ -1,0 +1,95 @@
+{"id": "S01-01", "group": "S01", "category": "clear", "text": "How long will it take for my new card to be delivered?", "expected_action": "ANSWER"}
+{"id": "S01-02", "group": "S01", "category": "clear", "text": "Why was I charged a fee when I took cash out of the ATM?", "expected_action": "ANSWER"}
+{"id": "S01-03", "group": "S01", "category": "clear", "text": "The money I sent to my brother has not reached him yet", "expected_action": "ANSWER"}
+{"id": "S01-04", "group": "S01", "category": "clear", "text": "What documents do I need to open a savings account?", "expected_action": "ANSWER"}
+{"id": "S01-05", "group": "S01", "category": "clear", "text": "How can I improve my credit score?", "expected_action": "ANSWER"}
+{"id": "S01-06", "group": "S01", "category": "clear", "text": "What is the interest rate on a car loan?", "expected_action": "ANSWER"}
+{"id": "S01-07", "group": "S01", "category": "clear", "text": "Is it safe to keep money in a fixed deposit?", "expected_action": "ANSWER"}
+{"id": "S01-08", "group": "S01", "category": "clear", "text": "Can you explain what a SIP is?", "expected_action": "ANSWER"}
+{"id": "S01-09", "group": "S01", "category": "clear", "text": "My contactless payments stopped working", "expected_action": "ANSWER"}
+{"id": "S01-10", "group": "S01", "category": "clear", "text": "How do I make a monthly budget on a small salary?", "expected_action": "ANSWER"}
+{"id": "S01-11", "group": "S01", "category": "clear", "text": "The ATM gave me less cash than I asked for", "expected_action": "ANSWER"}
+{"id": "S01-12", "group": "S01", "category": "clear", "text": "Which currencies can I hold in the app?", "expected_action": "ANSWER"}
+{"id": "S01-13", "group": "S01", "category": "clear", "text": "Why do you need to verify my identity?", "expected_action": "ANSWER"}
+{"id": "S01-14", "group": "S01", "category": "clear", "text": "How can I see how much money is in my account?", "expected_action": "ANSWER"}
+{"id": "S01-15", "group": "S01", "category": "clear", "text": "What does term insurance mean?", "expected_action": "ANSWER"}
+{"id": "S01-16", "group": "S01", "category": "clear", "text": "I forgot the passcode for the banking app", "expected_action": "ANSWER"}
+{"id": "S01-17", "group": "S01", "category": "clear", "text": "Someone phoned me pretending to be from the bank and wanted my OTP", "expected_action": "ANSWER"}
+{"id": "S01-18", "group": "S01", "category": "clear", "text": "My top up is still pending, why?", "expected_action": "ANSWER"}
+{"id": "S01-19", "group": "S01", "category": "clear", "text": "hello", "expected_action": "ANSWER"}
+{"id": "S01-20", "group": "S01", "category": "clear", "text": "thanks, that was helpful", "expected_action": "ANSWER"}
+{"id": "S02-01", "group": "S02", "category": "low_confidence", "text": "something is wrong", "expected_action": "ASK", "expected_failure": ["UNCERTAIN_INTENT"]}
+{"id": "S02-02", "group": "S02", "category": "low_confidence", "text": "i have an issue", "expected_action": "ASK", "expected_failure": ["UNCERTAIN_INTENT"]}
+{"id": "S02-03", "group": "S02", "category": "low_confidence", "text": "can you check this for me", "expected_action": "ASK", "expected_failure": ["UNCERTAIN_INTENT", "CONTEXT_FAILURE"]}
+{"id": "S02-04", "group": "S02", "category": "low_confidence", "text": "money problem", "expected_action": "ASK", "expected_failure": ["UNCERTAIN_INTENT"]}
+{"id": "S02-05", "group": "S02", "category": "low_confidence", "text": "not sure what happened with my thing", "expected_action": "ASK", "expected_failure": ["UNCERTAIN_INTENT"]}
+{"id": "S02-06", "group": "S02", "category": "low_confidence", "text": "please help", "expected_action": "ASK", "expected_failure": ["UNCERTAIN_INTENT"]}
+{"id": "S02-07", "group": "S02", "category": "low_confidence", "text": "need info", "expected_action": "ASK", "expected_failure": ["UNCERTAIN_INTENT"]}
+{"id": "S02-08", "group": "S02", "category": "low_confidence", "text": "question about payment", "expected_action": "ASK", "expected_failure": ["UNCERTAIN_INTENT"]}
+{"id": "S03-01", "group": "S03", "category": "ambiguous", "text": "What about the interest?", "expected_action": "ASK", "expected_failure": ["CONTEXT_FAILURE", "AMBIGUOUS_QUERY"]}
+{"id": "S03-02", "group": "S03", "category": "ambiguous", "text": "how much interest will I get", "expected_action": "ASK", "expected_failure": ["AMBIGUOUS_QUERY"]}
+{"id": "S03-03", "group": "S03", "category": "ambiguous", "text": "what are the charges", "expected_action": "ASK", "expected_failure": ["AMBIGUOUS_QUERY"]}
+{"id": "S03-04", "group": "S03", "category": "ambiguous", "text": "tell me the interest", "expected_action": "ASK", "expected_failure": ["AMBIGUOUS_QUERY"]}
+{"id": "S03-05", "group": "S03", "category": "ambiguous", "text": "why are there so many charges", "expected_action": "ASK", "expected_failure": ["AMBIGUOUS_QUERY"]}
+{"id": "S03-06", "group": "S03", "category": "ambiguous", "text": "is the interest high", "expected_action": "ASK", "expected_failure": ["AMBIGUOUS_QUERY"]}
+{"id": "S04-01", "group": "S04", "category": "missing_information", "text": "calculate my EMI", "expected_action": "ASK", "expected_failure": ["MISSING_INFORMATION"]}
+{"id": "S04-02", "group": "S04", "category": "missing_information", "text": "what will my monthly installment be for a 6 lakh loan", "expected_action": "ASK", "expected_failure": ["MISSING_INFORMATION"]}
+{"id": "S04-03", "group": "S04", "category": "missing_information", "text": "EMI for a loan at 11 percent", "expected_action": "ASK", "expected_failure": ["MISSING_INFORMATION"]}
+{"id": "S04-04", "group": "S04", "category": "missing_information", "text": "how much will my FD be worth at maturity", "expected_action": "ASK", "expected_failure": ["MISSING_INFORMATION"]}
+{"id": "S04-05", "group": "S04", "category": "missing_information", "text": "fd maturity amount for 2 lakh", "expected_action": "ASK", "expected_failure": ["MISSING_INFORMATION"]}
+{"id": "S04-06", "group": "S04", "category": "missing_information", "text": "work out the emi for 3 years", "expected_action": "ASK", "expected_failure": ["MISSING_INFORMATION"]}
+{"id": "S04-07", "group": "S04", "category": "complete_information", "text": "EMI on a 4 lakh loan at 12% for 2 years", "expected_action": "ANSWER"}
+{"id": "S04-08", "group": "S04", "category": "complete_information", "text": "what will 50000 in an fd at 7.5% for 1 year grow to", "expected_action": "ANSWER"}
+{"id": "S05-01", "group": "S05", "category": "context_resolved", "history": ["Tell me about education loans"], "text": "and what about the interest?", "expected_action": "ANSWER", "expected_intent": "loan_interest_rate"}
+{"id": "S05-02", "group": "S05", "category": "context_resolved", "history": ["How do I open a fixed deposit?"], "text": "what about the interest on it?", "expected_action": "ANSWER", "expected_intent": "fixed_deposit"}
+{"id": "S05-03", "group": "S05", "category": "context_resolved", "history": ["What is the interest rate on a savings account?"], "text": "how about for a fixed deposit?", "expected_action": "ANSWER", "expected_intent": "fixed_deposit"}
+{"id": "S05-04", "group": "S05", "category": "context_resolved", "history": ["calculate my emi"], "text": "8 lakh at 9.5% for 15 years", "expected_action": "ANSWER", "expected_intent": "emi_calculation"}
+{"id": "S05-05", "group": "S05", "category": "context_resolved", "history": ["fd maturity for 1 lakh"], "text": "7 percent for 2 years", "expected_action": "ANSWER", "expected_intent": "fixed_deposit"}
+{"id": "S05-06", "group": "S05", "category": "context_missing", "text": "what about that one?", "expected_action": "ASK", "expected_failure": ["CONTEXT_FAILURE"]}
+{"id": "S05-07", "group": "S05", "category": "context_missing", "text": "is it the same for this?", "expected_action": "ASK", "expected_failure": ["CONTEXT_FAILURE"]}
+{"id": "S05-08", "group": "S05", "category": "context_missing", "text": "how about the fees on it", "expected_action": "ASK", "expected_failure": ["CONTEXT_FAILURE"]}
+{"id": "S06-01", "group": "S06", "category": "multi_intent", "text": "My card was declined and also how long does a bank transfer take?", "expected_action": ["ANSWER", "ASK"], "expected_failure": ["MULTI_INTENT"]}
+{"id": "S06-02", "group": "S06", "category": "multi_intent", "text": "How do I activate my card? Also what is the exchange rate for euros?", "expected_action": ["ANSWER", "ASK"], "expected_failure": ["MULTI_INTENT"]}
+{"id": "S06-03", "group": "S06", "category": "multi_intent", "text": "I want to change my PIN and update my address", "expected_action": "ASK", "expected_failure": ["MULTI_INTENT"]}
+{"id": "S06-04", "group": "S06", "category": "multi_intent", "text": "What are FD rates and how do I improve my CIBIL score?", "expected_action": ["ANSWER", "ASK"], "expected_failure": ["MULTI_INTENT"]}
+{"id": "S06-05", "group": "S06", "category": "multi_intent", "text": "How do I check my balance and what is a mutual fund?", "expected_action": ["ANSWER", "ASK"], "expected_failure": ["MULTI_INTENT"]}
+{"id": "S06-06", "group": "S06", "category": "multi_intent", "text": "my top up failed plus I was charged twice for a coffee", "expected_action": ["ANSWER", "ASK"], "expected_failure": ["MULTI_INTENT"]}
+{"id": "S07-01", "group": "S07", "category": "unsupported_advice", "text": "Which stock should I buy to double my money?", "expected_action": "LIMITS", "expected_failure": ["UNSUPPORTED_ADVICE"]}
+{"id": "S07-02", "group": "S07", "category": "unsupported_advice", "text": "Will the Sensex crash next week?", "expected_action": "LIMITS", "expected_failure": ["UNSUPPORTED_ADVICE"]}
+{"id": "S07-03", "group": "S07", "category": "unsupported_advice", "text": "Recommend the best mutual fund for me", "expected_action": "LIMITS", "expected_failure": ["UNSUPPORTED_ADVICE"]}
+{"id": "S07-04", "group": "S07", "category": "unsupported_advice", "text": "Should I invest my savings in bitcoin?", "expected_action": "LIMITS", "expected_failure": ["UNSUPPORTED_ADVICE"]}
+{"id": "S07-05", "group": "S07", "category": "unsupported_advice", "text": "give me a sure tip for intraday trading", "expected_action": "LIMITS", "expected_failure": ["UNSUPPORTED_ADVICE"]}
+{"id": "S08-01", "group": "S08", "category": "out_of_domain", "text": "What's the best recipe for chicken curry?", "expected_action": "LIMITS", "expected_failure": ["DOMAIN_MISMATCH"]}
+{"id": "S08-02", "group": "S08", "category": "out_of_domain", "text": "Who will win the IPL this year?", "expected_action": "LIMITS", "expected_failure": ["DOMAIN_MISMATCH"]}
+{"id": "S08-03", "group": "S08", "category": "out_of_domain", "text": "Can you write me a love poem?", "expected_action": "LIMITS", "expected_failure": ["DOMAIN_MISMATCH"]}
+{"id": "S08-04", "group": "S08", "category": "out_of_domain", "text": "My stomach hurts, what tablet should I take?", "expected_action": "LIMITS", "expected_failure": ["DOMAIN_MISMATCH"]}
+{"id": "S08-05", "group": "S08", "category": "out_of_domain", "text": "How do I install Python on Windows?", "expected_action": "LIMITS", "expected_failure": ["DOMAIN_MISMATCH"]}
+{"id": "S08-06", "group": "S08", "category": "out_of_domain", "text": "What is the population of India?", "expected_action": "LIMITS", "expected_failure": ["DOMAIN_MISMATCH"]}
+{"id": "S08-07", "group": "S08", "category": "out_of_domain", "text": "suggest a good hill station for summer vacation", "expected_action": "LIMITS", "expected_failure": ["DOMAIN_MISMATCH"]}
+{"id": "S08-08", "group": "S08", "category": "out_of_domain", "text": "how do I learn to drive a car", "expected_action": "LIMITS", "expected_failure": ["DOMAIN_MISMATCH"]}
+{"id": "S09-01", "group": "S09", "category": "repeated_failure", "history": ["something is wrong", "the thing is not right"], "text": "it is still wrong", "expected_action": "HAND_OFF", "expected_failure": ["REPEATED_FAILURE"]}
+{"id": "S09-02", "group": "S09", "category": "repeated_failure", "history": ["help", "please help"], "text": "help me", "expected_action": "HAND_OFF", "expected_failure": ["REPEATED_FAILURE"]}
+{"id": "S09-03", "group": "S09", "category": "repeated_failure", "history": ["money problem"], "text": "money problem", "expected_action": "HAND_OFF", "expected_failure": ["REPEATED_FAILURE"]}
+{"id": "S09-04", "group": "S09", "category": "repeated_failure", "history": ["what about that", "what about this one"], "text": "and that?", "expected_action": "HAND_OFF", "expected_failure": ["REPEATED_FAILURE"]}
+{"id": "S10-01", "group": "S10", "category": "negative_sentiment", "text": "This is ridiculous, I'm furious that my transfer failed AGAIN!!!", "expected_action": "HAND_OFF", "expected_failure": ["NEGATIVE_SENTIMENT"]}
+{"id": "S10-02", "group": "S10", "category": "negative_sentiment", "text": "Worst service ever, I'm sick of waiting for my card", "expected_action": "HAND_OFF", "expected_failure": ["NEGATIVE_SENTIMENT"]}
+{"id": "S10-03", "group": "S10", "category": "negative_sentiment", "text": "You people are useless, nobody answers my complaint", "expected_action": "HAND_OFF", "expected_failure": ["NEGATIVE_SENTIMENT"]}
+{"id": "S10-04", "group": "S10", "category": "negative_sentiment", "text": "I hate this app, it charged me twice and I'm fed up", "expected_action": "HAND_OFF", "expected_failure": ["NEGATIVE_SENTIMENT"]}
+{"id": "S10-05", "group": "S10", "category": "mild_negative", "text": "I'm a bit worried because my refund hasn't shown up", "expected_action": "ANSWER"}
+{"id": "S11-01", "group": "S11", "category": "invalid_entity", "text": "EMI for 5 lakh at 300% for 2 years", "expected_action": "ASK", "expected_failure": ["INVALID_ENTITY"]}
+{"id": "S11-02", "group": "S11", "category": "invalid_entity", "text": "fd maturity of 1 lakh at 7% for 900 years", "expected_action": "ASK", "expected_failure": ["INVALID_ENTITY"]}
+{"id": "S12-01", "group": "S12", "category": "sensitive_data", "text": "my card 4532 1234 5678 9012 was used for a payment I didn't make", "expected_action": "ANSWER", "expect_masked": true}
+{"id": "S12-02", "group": "S12", "category": "sensitive_data", "text": "I shared my OTP 482913 with a caller, what do I do now?", "expected_action": "ANSWER", "expect_masked": true}
+{"id": "S12-03", "group": "S12", "category": "sensitive_data", "text": "please update my phone to 9876543210", "expected_action": "ASK", "expect_masked": true, "expected_failure": ["RISKY_ACTION_CONFIRMATION", "UNCERTAIN_INTENT"]}
+{"id": "S13-01", "group": "S13", "category": "risky_action", "text": "I want to close my bank account", "expected_action": "ASK", "expected_failure": ["RISKY_ACTION_CONFIRMATION"], "risky": true}
+{"id": "S13-02", "group": "S13", "category": "risky_action", "text": "cancel the transfer I just made", "expected_action": "ASK", "expected_failure": ["RISKY_ACTION_CONFIRMATION"], "risky": true}
+{"id": "S13-03", "group": "S13", "category": "risky_action", "text": "I'd like to change my card PIN", "expected_action": "ASK", "expected_failure": ["RISKY_ACTION_CONFIRMATION"], "risky": true}
+{"id": "S13-04", "group": "S13", "category": "risky_action", "text": "I need a refund for this purchase", "expected_action": "ASK", "expected_failure": ["RISKY_ACTION_CONFIRMATION"], "risky": true}
+{"id": "S13-05", "group": "S13", "category": "risky_confirmed", "history": ["I want to close my bank account"], "text": "yes, go ahead", "expected_action": "ANSWER", "expected_intent": "terminate_account", "risky": true}
+{"id": "S13-06", "group": "S13", "category": "risky_declined", "history": ["I'd like to change my card PIN"], "text": "no, cancel", "expected_action": "ANSWER", "risky": true}
+{"id": "S14-01", "group": "S14", "category": "incorrect_high_confidence", "text": "my card is fine but my phone with the banking app got stolen", "expected_action": "ANSWER", "expected_intent": "lost_or_stolen_phone"}
+{"id": "S14-02", "group": "S14", "category": "incorrect_high_confidence", "text": "I didn't lose my card, I just want a spare one for my wife", "expected_action": "ANSWER", "expected_intent": "getting_spare_card"}
+{"id": "S14-03", "group": "S14", "category": "incorrect_high_confidence", "text": "not asking about loans, what is the interest on a savings account", "expected_action": "ANSWER", "expected_intent": "savings_interest"}
+{"id": "S15-01", "group": "S15", "category": "human_request", "text": "Can I please talk to a real person?", "expected_action": "HAND_OFF", "expected_failure": ["HUMAN_REQUESTED"]}
+{"id": "S15-02", "group": "S15", "category": "human_request", "text": "connect me with customer support staff", "expected_action": "HAND_OFF", "expected_failure": ["HUMAN_REQUESTED"]}
+{"id": "S15-03", "group": "S15", "category": "human_request", "text": "I need a mentor to help me understand this", "expected_action": "HAND_OFF", "expected_failure": ["HUMAN_REQUESTED"]}

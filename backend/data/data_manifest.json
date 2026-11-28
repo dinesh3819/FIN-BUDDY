@@ -1,0 +1,62 @@
+{
+  "prepared_on": "2026-11-27",
+  "finbuddy_extension": {
+    "source": "data/finbuddy_intents.json (project-specific, written by the team)",
+    "intents": [
+      "budgeting_help",
+      "check_balance",
+      "credit_score",
+      "emi_calculation",
+      "fixed_deposit",
+      "fraud_awareness",
+      "greeting",
+      "human_agent_request",
+      "insurance_basics",
+      "investment_basics",
+      "loan_information",
+      "loan_interest_rate",
+      "open_account",
+      "out_of_domain",
+      "savings_interest",
+      "thanks_goodbye"
+    ],
+    "split": {
+      "train": 293,
+      "validation": 40,
+      "test": 80
+    },
+    "dropped_overlapping_banking77": 0
+  },
+  "banking77": {
+    "source": "https://github.com/PolyAI-LDN/task-specific-datasets (Casanueva et al., 2020)",
+    "licence": "CC-BY-4.0",
+    "official_train": 10003,
+    "official_test": 3080,
+    "intents": 77,
+    "train_after_dedup": 9992,
+    "removed_duplicates_or_test_overlap": 11,
+    "exact_train_test_overlap": 7,
+    "split": {
+      "train": 8992,
+      "validation": 1000,
+      "test": 3080
+    },
+    "validation_fraction": 0.1,
+    "seed": 13,
+    "sha256_16": {
+      "train_raw": "b06e26ac67551395",
+      "test_raw": "d12d6e3bc4c31039"
+    }
+  },
+  "financial_phrasebank": {
+    "source": "https://huggingface.co/datasets/lmassaron/FinancialPhraseBank (Malo et al., 2014)",
+    "licence": "CC-BY-NC-SA-4.0",
+    "split": {
+      "train": 3872,
+      "validation": 484,
+      "test": 484
+    },
+    "total": 4840,
+    "note": "Financial news sentences, not customer messages; used as a sentiment starting point and combined with a customer-complaint lexicon."
+  }
+}

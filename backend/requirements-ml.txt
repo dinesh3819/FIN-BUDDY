@@ -1,0 +1,7 @@
+# Optional: DistilBERT intent model (report §5.3). With these installed and a trained
+# model in models/distilbert-finbuddy/, the API uses a TF-IDF + DistilBERT ensemble.
+#   pip install -r requirements-ml.txt
+#   python -m scripts.train_distilbert --dataset finbuddy    # ~10 min on Apple-silicon/CUDA GPU
+torch>=2.2
+transformers>=4.44
+accelerate>=0.33

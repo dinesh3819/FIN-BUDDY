@@ -1,0 +1,36 @@
+# LOCAL DEVELOPMENT ONLY — spins up Postgres, Neo4j and Redis so you can run the
+# full stack on your machine. In PRODUCTION these are replaced by managed cloud
+# services (Railway/Neon Postgres, Neo4j Aura, Upstash Redis) and the backend is
+# deployed from backend/Dockerfile. Do NOT use this compose file to host prod.
+#
+#   docker compose -f infra/docker-compose.yml up -d
+#   # then in backend/.env:
+#   #   DATABASE_URL=postgresql+psycopg2://finbuddy:finbuddy@localhost:5432/finbuddy
+#   #   NEO4J_URI=bolt://localhost:7687  (user neo4j / pass finbuddy123)
+#   #   REDIS_URL=redis://localhost:6379/0
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: finbuddy
+      POSTGRES_PASSWORD: finbuddy
+      POSTGRES_DB: finbuddy
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  neo4j:
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH: neo4j/finbuddy123
+    ports: ["7474:7474", "7687:7687"]
+    volumes: [neo4jdata:/data]
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+volumes:
+  pgdata:
+  neo4jdata:

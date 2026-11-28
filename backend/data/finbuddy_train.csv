@@ -1,0 +1,294 @@
+text,intent
+what is the 50 30 20 rule,budgeting_help
+budget for a family of four,budgeting_help
+how do i make a budget,budgeting_help
+how do i cut my expenses,budgeting_help
+tips to manage money,budgeting_help
+i spend too much money every month,budgeting_help
+how to plan for festival expenses,budgeting_help
+help me plan my monthly expenses,budgeting_help
+how to manage seasonal income,budgeting_help
+how to reduce debt,budgeting_help
+create a simple budget plan,budgeting_help
+how to manage money with irregular income,budgeting_help
+how to stop overspending,budgeting_help
+how do i track my spending,budgeting_help
+how to avoid running out of money,budgeting_help
+should i pay off debt or save first,budgeting_help
+what is a household budget,budgeting_help
+how to plan expenses on a daily wage,budgeting_help
+how much money do i have in my account,check_balance
+where can i see my balance in the app,check_balance
+how do i check how much money i have,check_balance
+how much do i have left,check_balance
+balance enquiry please,check_balance
+balance check,check_balance
+check balance of my savings account,check_balance
+how much money is in my bank,check_balance
+what's my remaining balance,check_balance
+how to check balance using upi app,check_balance
+what's the available balance in my account,check_balance
+tell me my account balance,check_balance
+can i check balance through net banking,check_balance
+how do i check my bank balance,check_balance
+can i check my balance at an atm,check_balance
+how to do balance enquiry,check_balance
+missed call number for balance enquiry,check_balance
+how can i know my balance without going to the bank,check_balance
+how to find out my balance,check_balance
+what's the money left in my account right now,check_balance
+steps to check account balance on phone,check_balance
+is my balance shown in the passbook,check_balance
+can i see how much is left in my savings account,check_balance
+what is a credit report,credit_score
+how to improve my credit score,credit_score
+what is cibil,credit_score
+free credit score check,credit_score
+how to build credit from scratch,credit_score
+what is credit utilization,credit_score
+what affects my credit score,credit_score
+how many points does a missed payment cost,credit_score
+why did my credit score drop,credit_score
+how to fix errors in my credit report,credit_score
+my cibil score is 600 is that bad,credit_score
+will a loan settlement hurt my credit,credit_score
+how long does it take to build credit,credit_score
+does a late emi affect cibil,credit_score
+does checking my score reduce it,credit_score
+how do lenders use credit score,credit_score
+how much monthly payment for 8 lakh loan,emi_calculation
+compute the installment on my loan,emi_calculation
+is a longer tenure emi better,emi_calculation
+what is pre emi,emi_calculation
+emi calculator,emi_calculation
+my emi for 20 lakh home loan over 20 years at 8.5%,emi_calculation
+emi for 10 lakh at 9 percent for 5 years,emi_calculation
+what will be my emi for a 5 lakh loan,emi_calculation
+how to calculate monthly installment,emi_calculation
+calculate my emi,emi_calculation
+how much will i pay every month for the loan,emi_calculation
+what is the emi formula,emi_calculation
+emi on 1 lakh loan for 2 years at 11%,emi_calculation
+how is emi calculated,emi_calculation
+what is an emi,emi_calculation
+can you work out my emi,emi_calculation
+find emi for rs 75000 at 15% for 18 months,emi_calculation
+monthly installment for a personal loan of 2 lakh at 12% for 3 years,emi_calculation
+what will my fd be worth after 5 years,fixed_deposit
+which tenure gives best fd rate,fixed_deposit
+how do i open a fixed deposit,fixed_deposit
+how long should i keep an fd,fixed_deposit
+tax saving fixed deposit,fixed_deposit
+can i take a loan against my fd,fixed_deposit
+senior citizen fd rates,fixed_deposit
+fd maturity amount for 1 lakh at 7% for 3 years,fixed_deposit
+fd for 6 months,fixed_deposit
+fd interest rate,fixed_deposit
+is fd safe,fixed_deposit
+is fd interest taxable,fixed_deposit
+fixed deposit vs recurring deposit,fixed_deposit
+how much interest will my fixed deposit earn,fixed_deposit
+can i break my fd early,fixed_deposit
+auto renewal of fixed deposit,fixed_deposit
+is fd better than savings account,fixed_deposit
+what is a cumulative fd,fixed_deposit
+i received a call from the bank asking for my pin,fraud_awareness
+what should i do if i shared my otp,fraud_awareness
+a person asked me to scan a qr code to receive money,fraud_awareness
+how do scammers steal money,fraud_awareness
+i got an sms saying my account will be blocked is it fake,fraud_awareness
+is it safe to share otp,fraud_awareness
+what is sim swap fraud,fraud_awareness
+how to know if a website is fake,fraud_awareness
+what is vishing,fraud_awareness
+what is the cyber crime helpline,fraud_awareness
+someone called asking for my otp,fraud_awareness
+message says click here to get refund,fraud_awareness
+someone asked for remote access to my phone,fraud_awareness
+how to stay safe from loan app harassment,fraud_awareness
+is this upi collect request fraud,fraud_awareness
+how to report a cyber fraud,fraud_awareness
+is this message a scam,fraud_awareness
+hello finbuddy,greeting
+yo,greeting
+good afternoon,greeting
+good morning,greeting
+hola,greeting
+hey buddy,greeting
+greetings,greeting
+hey,greeting
+hi there,greeting
+good evening,greeting
+hello can you help me,greeting
+hello how are you,greeting
+hi,greeting
+hello,greeting
+this bot is not helping let me talk to a person,human_agent_request
+speak to a representative,human_agent_request
+i want to complain to a person,human_agent_request
+i need a human,human_agent_request
+i want a mentor,human_agent_request
+connect me with a counsellor,human_agent_request
+let me talk to someone,human_agent_request
+transfer me to customer care,human_agent_request
+human please,human_agent_request
+agent please,human_agent_request
+live support,human_agent_request
+get me a support agent,human_agent_request
+call me back,human_agent_request
+is there a person i can chat with,human_agent_request
+what is a waiting period in health insurance,insurance_basics
+is crop insurance useful,insurance_basics
+what is an insurance premium,insurance_basics
+cheap insurance for low income families,insurance_basics
+difference between term and endowment plan,insurance_basics
+what does sum assured mean,insurance_basics
+how much life cover do i need,insurance_basics
+what does insurance not cover,insurance_basics
+what is pmsby accident insurance,insurance_basics
+what is pmjjby,insurance_basics
+what is a deductible,insurance_basics
+what is health insurance,insurance_basics
+do i need life insurance,insurance_basics
+how to choose health insurance,insurance_basics
+what is term insurance,insurance_basics
+what is a nominee in insurance,insurance_basics
+what is the sensex,investment_basics
+what is a mutual fund,investment_basics
+how do i start investing with small money,investment_basics
+what is long term investing,investment_basics
+what is a ponzi scheme,investment_basics
+what is a bond,investment_basics
+how does a sip work,investment_basics
+what is risk and return,investment_basics
+what is the share market,investment_basics
+what is diversification,investment_basics
+what is the difference between saving and investing,investment_basics
+what is sip,investment_basics
+what is nps,investment_basics
+what is a demat account,investment_basics
+what is an expense ratio,investment_basics
+what are dividends,investment_basics
+what is inflation and how does it affect savings,investment_basics
+what is an index fund,investment_basics
+what is a gold loan,loan_information
+how to get a loan from the bank,loan_information
+how do i get a small business loan,loan_information
+what is a collateral free loan,loan_information
+can a street vendor get a loan,loan_information
+what happens if i miss a loan payment,loan_information
+how to apply for a home loan online,loan_information
+should i take a loan for a wedding,loan_information
+what documents are needed for a home loan,loan_information
+what is the process for an education loan,loan_information
+explain how loans work,loan_information
+is it safe to take a loan from an app,loan_information
+what is a guarantor for a loan,loan_information
+how much loan can i get on my salary,loan_information
+difference between secured and unsecured loan,loan_information
+am i eligible for a loan,loan_information
+what types of loans are available,loan_information
+what is a loan processing fee,loan_information
+how long does loan approval take,loan_information
+tell me about loans,loan_information
+how do i apply for a personal loan,loan_information
+how to compare loan offers,loan_information
+i want to take a car loan,loan_information
+what is reducing balance interest,loan_interest_rate
+current personal loan interest rate,loan_interest_rate
+interest charged on overdue loan emi,loan_interest_rate
+how much interest for a 5 lakh personal loan,loan_interest_rate
+does a higher credit score reduce loan interest,loan_interest_rate
+what is the interest rate on a home loan,loan_interest_rate
+why is personal loan interest so high,loan_interest_rate
+how much interest will i pay on a car loan,loan_interest_rate
+how is loan interest calculated,loan_interest_rate
+what interest do loan apps charge,loan_interest_rate
+is 18 percent interest on a loan too high,loan_interest_rate
+gold loan interest rate,loan_interest_rate
+what rate of interest does the bank charge for a business loan,loan_interest_rate
+what is the annual percentage rate on a loan,loan_interest_rate
+interest on a loan per month,loan_interest_rate
+interest rate for a two wheeler loan,loan_interest_rate
+how does repo rate affect loan interest,loan_interest_rate
+what is flat interest rate,loan_interest_rate
+do i need an address proof for an account,open_account
+minimum age to open a bank account,open_account
+how do i open a bank account,open_account
+how long does account opening take,open_account
+what is a basic savings bank deposit account,open_account
+documents for a current account,open_account
+can i open an account without pan,open_account
+how to open a jan dhan account,open_account
+can i open an account with only aadhaar,open_account
+what is a small account,open_account
+how to open account for my child,open_account
+which account should i open savings or current,open_account
+how to open a joint account,open_account
+what is video kyc,open_account
+what is a zero balance account,open_account
+what documents do i need to open an account,open_account
+who are you dating,out_of_domain
+tell me a story,out_of_domain
+how far is the moon,out_of_domain
+who won the cricket match,out_of_domain
+what are you,out_of_domain
+what is 2 plus 2,out_of_domain
+which car should i buy,out_of_domain
+how to grow tomatoes,out_of_domain
+recommend a good movie,out_of_domain
+how do i cook biryani,out_of_domain
+write a python program,out_of_domain
+write an essay on pollution,out_of_domain
+what is photosynthesis,out_of_domain
+tell me a joke,out_of_domain
+how many legs does a spider have,out_of_domain
+best phone under 20000,out_of_domain
+what is the weather today,out_of_domain
+fix my laptop,out_of_domain
+suggest a holiday destination,out_of_domain
+how to learn guitar,out_of_domain
+translate hello to french,out_of_domain
+who invented the telephone,out_of_domain
+how do i become a doctor,out_of_domain
+how to make tea,out_of_domain
+can you draw a picture,out_of_domain
+write me a poem,out_of_domain
+help me with my homework,out_of_domain
+what is quantum physics,out_of_domain
+what's the news today,out_of_domain
+what's the time,out_of_domain
+what is javascript,out_of_domain
+sing a song,out_of_domain
+why is my savings interest so low,savings_interest
+do zero balance accounts pay interest,savings_interest
+how often is interest credited to savings account,savings_interest
+what is the rule of 72,savings_interest
+how to start saving money,savings_interest
+how do i build savings,savings_interest
+what is compound interest,savings_interest
+interest on recurring deposit,savings_interest
+which bank gives highest savings interest,savings_interest
+what is the interest rate on a savings account,savings_interest
+explain compound interest with an example,savings_interest
+savings account interest rate,savings_interest
+is savings interest taxable,savings_interest
+interest on savings per year,savings_interest
+how much will my savings grow,savings_interest
+what is an emergency fund,savings_interest
+how much interest does my savings account earn,savings_interest
+what is a recurring deposit,savings_interest
+no that's it,thanks_goodbye
+great thanks for the help,thanks_goodbye
+thanks,thanks_goodbye
+thank you very much,thanks_goodbye
+done thanks,thanks_goodbye
+goodbye,thanks_goodbye
+that's all,thanks_goodbye
+thanks a lot,thanks_goodbye
+awesome thank you,thanks_goodbye
+got it thanks,thanks_goodbye
+perfect thanks,thanks_goodbye
+bye,thanks_goodbye
+cheers,thanks_goodbye
+that helped thanks,thanks_goodbye
